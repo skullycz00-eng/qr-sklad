@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Sklad</title>
+</head>
+<body style="font-family:sans-serif;text-align:center">
+
+<h2>QR Sklad</h2>
+
+<input id="code" placeholder="Zadej kód např. 0A102"><br><br>
+
+<button onclick="add()">+1</button>
+<button onclick="remove()">-1</button>
+
+<h3 id="result"></h3>
+
+<script>
+let sklad = {}
+
+function add() {
+  let c = document.getElementById("code").value
+  if (!c) return
+  sklad[c] = (sklad[c] || 0) + 1
+  show(c)
+}
+
+function remove() {
+  let c = document.getElementById("code").value
+  if (!c) return
+  sklad[c] = Math.max(0, (sklad[c] || 0) - 1)
+  show(c)
+}
+
+function show(c) {
+  document.getElementById("result").innerText =
+    c + " = " + sklad[c] + " ks"
+}
+</script>
+
+</body>
+</html>
